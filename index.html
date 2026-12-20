@@ -181,6 +181,7 @@ function clearTestAnswer(){if(testLocked)return;testAnswer=[];drawWordAnswer();d
 
 function revealAnswer(correct,q){
  const panel=document.getElementById('test-feedback');
+ panel.style.display='block';
  panel.className='test-feedback visible '+(correct?'correct':'incorrect');
  panel.innerHTML='<div class="inline-result"><div class="result-symbol '+(correct?'success':'retry')+'">'+(correct?'✓':'↻')+'</div><div class="result-copy"><strong>'+(correct?'Correct!':'Not quite yet')+'</strong><p>'+(correct?'Excellent work. That translation is right.':'Correct translation: <b>'+q.en.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b>')+'</p></div></div><button class="primary result-next" onclick="nextTestQuestion()">'+(testIndex===testQuestions.length-1?'See my results':'Next question →')+'</button>';
  document.getElementById('submit-test').style.display='none';
@@ -188,7 +189,7 @@ function revealAnswer(correct,q){
  panel.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function nextTestQuestion(){
- if(testIndex<testQuestions.length-1){testIndex++;renderWordQuestion();return}
+ if(testIndex<testQuestions.length-1){testIndex++;renderWordQuestion();document.getElementById('test-prompt-id').scrollIntoView({behavior:'smooth',block:'center'});return}
  finishLessonTest();
 }
 function finishLessonTest(){
@@ -198,6 +199,7 @@ function finishLessonTest(){
  if(passed&&!state.lessons.includes(currentLesson))state.lessons.push(currentLesson);
  if(passed)touch();save();
  const panel=document.getElementById('test-feedback');
+ panel.style.display='block';
  panel.className='test-feedback visible final-result '+(passed?'correct':'incorrect');
  panel.innerHTML='<div class="inline-result"><div class="result-symbol '+(passed?'success':'retry')+'">'+(passed?'✓':'↻')+'</div><div class="result-copy"><strong>'+(passed?'Lesson completed!':'Keep practising!')+'</strong><p>You scored <b>'+score+'/'+total+'</b>. '+(passed?'You passed this lesson. Great work!':'You need 80% to pass. Review the phrases and try again.')+'</p></div></div><div class="result-actions"><button class="primary" onclick="startLessonTest()"> '+(passed?'Practise again':'Try again')+' </button><button class="secondary" onclick="go(\'lessons\')">Back to lessons</button></div>';
  document.getElementById('submit-test').style.display='none';
