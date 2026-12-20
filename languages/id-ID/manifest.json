@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "id-ID",
+  "learningLanguage": "id-ID",
+  "interfaceLanguage": "en",
+  "name": "Indonesian",
+  "nativeName": "Bahasa Indonesia",
+  "region": "Indonesia",
+  "levelRange": ["A1", "A2"],
+  "speech": {
+    "recognitionLocale": "id-ID",
+    "preferredVoiceLocales": ["id-ID", "id"],
+    "defaultRate": 0.88,
+    "slowRate": 0.68,
+    "capabilities": {
+      "browserSpeechRecognition": "best-effort",
+      "browserSpeechSynthesis": "best-effort",
+      "pronunciationAssessment": "not-yet-implemented"
+    }
+  },
+  "pedagogy": {
+    "primaryOutcome": "everyday-conversation",
+    "correctionLanguage": "en",
+    "conversationLanguage": "id-ID",
+    "register": "natural-everyday",
+    "regionalVariant": "general-indonesian",
+    "notes": [
+      "Prioritise natural, widely understood Bahasa Indonesia.",
+      "Explain informal and formal alternatives when the distinction matters.",
+      "Do not treat acceptable colloquial usage as automatically incorrect."
+    ]
+  },
+  "content": {
+    "courseIds": ["id-survival-a1"],
+    "scenarioIds": [
+      "greetings",
+      "warung",
+      "shopping",
+      "directions",
+      "neighbours",
+      "home-services"
+    ]
+  }
+}

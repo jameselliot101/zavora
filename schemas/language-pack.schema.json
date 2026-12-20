@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zavora.example/schemas/language-pack.schema.json",
+  "title": "Zavora Language Pack",
+  "type": "object",
+  "required": ["schemaVersion", "id", "learningLanguage", "interfaceLanguage", "name", "nativeName", "speech", "pedagogy", "content"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" },
+    "learningLanguage": { "type": "string" },
+    "interfaceLanguage": { "type": "string" },
+    "name": { "type": "string", "minLength": 1 },
+    "nativeName": { "type": "string", "minLength": 1 },
+    "region": { "type": "string" },
+    "levelRange": { "type": "array", "items": { "type": "string" } },
+    "speech": {
+      "type": "object",
+      "required": ["recognitionLocale", "preferredVoiceLocales", "defaultRate", "slowRate"],
+      "properties": {
+        "recognitionLocale": { "type": "string" },
+        "preferredVoiceLocales": { "type": "array", "items": { "type": "string" } },
+        "defaultRate": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 },
+        "slowRate": { "type": "number", "exclusiveMinimum": 0, "maximum": 2 },
+        "capabilities": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "pedagogy": { "type": "object" },
+    "content": { "type": "object" }
+  },
+  "additionalProperties": true
+}
