@@ -8,6 +8,62 @@
 @media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;position:sticky;top:0;z-index:5;flex-direction:row;align-items:center;gap:12px}.brand{padding:0}.brand small,.nav-label,.side-note{display:none}.nav{display:flex;margin-left:auto;overflow:auto}.nav button{padding:9px;font-size:12px;white-space:nowrap}.nav .ico{display:none}.main{padding:22px 17px 45px}.hero{grid-template-columns:1fr}.hero-stat{justify-self:start;text-align:left}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower{grid-template-columns:1fr}}@media(max-width:480px){.grid{grid-template-columns:1fr}.top h1{font-size:21px}.streak{font-size:11px}.hero h2{font-size:29px}}
 
 .report-launch{position:fixed;right:22px;bottom:20px;z-index:20;background:#176b50;color:#fff;padding:12px 17px;border-radius:999px;font-weight:800;box-shadow:0 5px 22px #10251d35}.report-launch:hover{background:#104d39}.issue-overlay{position:fixed;inset:0;background:#0b1712b8;z-index:30;display:none;align-items:center;justify-content:center;padding:16px}.issue-overlay.open{display:flex}.issue-modal{width:min(100%,560px);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:24px;box-shadow:0 20px 80px #0004}.issue-modal h2{margin:4px 0 5px}.issue-modal label{display:block;font-size:13px;font-weight:750;margin:13px 0 5px}.issue-modal input,.issue-modal select,.issue-modal textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit;background:#fff}.issue-modal textarea{resize:vertical}.issue-modal .issue-note{font-size:12px;color:var(--muted);line-height:1.45}.issue-modal .issue-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}.issue-status{font-size:13px;margin-top:12px;white-space:pre-wrap}.issue-status.error{color:#a33}.issue-status.success{color:#176b50}
+
+/* Zavora responsive layout + tactile visual system */
+:root{--shadow-card:0 2px 0 rgba(19,43,33,.05),0 8px 18px rgba(19,43,33,.055),0 18px 36px rgba(19,43,33,.045)}
+html{width:100%;max-width:100%;overflow-x:clip}
+body{width:100%;max-width:100%;overflow-x:clip}
+.app{width:100%;max-width:100%;min-width:0}
+.sidebar,.main,.sidebar>div,.nav,.top,.hero,.hero>div,.grid,.lower{min-width:0;max-width:100%}
+.card,.lesson-box,.issue-modal{box-shadow:var(--shadow-card),inset 0 1px 0 rgba(255,255,255,.95);border-color:#e4e9e2}
+.card{background:linear-gradient(155deg,#fff 0%,#fff 68%,#f9fbf8 100%);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.lesson-card{position:relative;overflow:hidden;box-shadow:0 2px 0 rgba(17,48,34,.06),0 7px 0 -3px #edf1eb,0 12px 24px rgba(16,39,29,.09),inset 0 1px 0 #fff}
+.lesson-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#176b50,#a8d9bb);opacity:.8}
+.lesson-card:hover{transform:translateY(-5px);box-shadow:0 3px 0 rgba(17,48,34,.05),0 9px 0 -3px #e5eee7,0 20px 32px rgba(16,39,29,.13);border-color:#a9cbbb}
+.lesson-icon{box-shadow:inset 0 1px 0 #fff,0 4px 9px rgba(22,85,60,.09)}
+.primary,.secondary,.mic,.sound,.report-launch{box-shadow:0 3px 0 rgba(13,54,38,.12),0 7px 16px rgba(13,54,38,.10);transition:transform .16s ease,box-shadow .16s ease}
+.primary:active,.secondary:active,.mic:active,.sound:active,.report-launch:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(13,54,38,.12),0 3px 8px rgba(13,54,38,.08)}
+.hero{grid-template-columns:minmax(0,1.3fr) minmax(90px,.7fr);box-shadow:0 5px 0 #dfe6de,0 16px 35px rgba(12,31,24,.12),inset 0 1px 0 rgba(255,255,255,.08)}
+@media(max-width:850px){
+ .app{display:flex;flex-direction:column}
+ .sidebar{width:100%;max-width:100%;min-width:0;flex:0 0 auto;overflow:hidden;gap:10px}
+ .brand{flex:0 0 auto}
+ .sidebar>div:nth-child(2){flex:1 1 0;min-width:0;overflow:hidden}
+ .nav{display:flex;flex:1 1 0;min-width:0;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{flex:0 0 auto;max-width:none}
+ .main{width:100%;min-width:0;max-width:100%;padding:22px 17px 45px}
+ .top{gap:12px;align-items:flex-start}
+ .top>div:first-child{min-width:0;flex:1}
+ .top h1{overflow-wrap:anywhere}
+ .streak{flex:0 0 auto;white-space:nowrap}
+ .hero{width:100%;grid-template-columns:minmax(0,1fr) minmax(75px,.35fr);gap:12px}
+ .hero>div:first-child{min-width:0}
+ .hero h2{font-size:clamp(25px,6vw,34px);overflow-wrap:anywhere;letter-spacing:-1px}
+ .hero p{overflow-wrap:anywhere}
+ .hero-stat{justify-self:end;text-align:right;align-self:end}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lower{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+ .sidebar{padding:11px 12px;gap:9px}
+ .brand{gap:8px}
+ .logo{width:34px;height:34px}
+ .brand strong{font-size:17px}
+ .nav{gap:3px}
+ .nav button{padding:8px 9px;font-size:12px}
+ .main{padding:20px 15px 42px}
+ .top{flex-wrap:wrap}
+ .streak{margin-left:auto}
+ .hero{grid-template-columns:minmax(0,1fr);padding:25px 22px;border-radius:22px}
+ .hero h2{max-width:100%;font-size:29px}
+ .hero-stat{justify-self:start;text-align:left;margin-top:5px}
+ .hero-stat strong{font-size:38px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:13px}
+ .card{padding:19px;border-radius:18px}
+ .section-head{align-items:flex-start}
+ .report-launch{right:14px;bottom:14px;padding:11px 15px;font-size:13px}
+}
 </style></head>
 <body><div class="app"><aside class="sidebar"><div class="brand"><div class="logo">Z</div><div><strong>Zavora</strong><small>Indonesian, in real life</small></div></div><div><div class="nav-label">YOUR LEARNING</div><nav class="nav"><button class="active" data-page="home"><span class="ico">⌂</span>Overview</button><button data-page="lessons"><span class="ico">▤</span>Lessons</button><button data-page="practice"><span class="ico">◉</span>Speaking</button><button data-page="vocabulary"><span class="ico">◇</span>Phrasebook</button><button data-page="progress"><span class="ico">↗</span>Progress</button></nav></div><div class="side-note"><b>Belajar sedikit, setiap hari.</b>Learn a little, every day. Consistency beats cramming.</div></aside>
 <button class="report-launch" type="button" onclick="openIssueReport()">Report an issue</button>
@@ -40,7 +96,13 @@ const lessons=[
 {id:'directions',icon:'🛵',title:'Getting around Bali',desc:'Directions, transport and destinations.',time:'9 min',phrases:[['Di mana toilet?','Where is the toilet?','di ma-na toi-let'],['Antar saya ke sini, ya.','Please take me here.','an-tar sa-ya ke si-ni ya'],['Berapa lama?','How long will it take?','be-ra-pa la-ma'],['Belok kiri.','Turn left.','be-lok ki-ri'],['Berhenti di sini saja.','Just stop here.','ber-hen-ti di si-ni sa-ja']]},
 {id:'neighbours',icon:'🏡',title:'Chatting with neighbours',desc:'Friendly small talk and everyday interactions.',time:'10 min',phrases:[['Sudah makan?','Have you eaten?','su-dah ma-kan'],['Saya sedang belajar bahasa Indonesia.','I am learning Indonesian.','sa-ya se-dang be-la-jar ba-ha-sa in-do-ne-sia'],['Bisa bicara lebih pelan?','Can you speak more slowly?','bi-sa bi-ca-ra le-bih pe-lan'],['Saya belum mengerti.','I do not understand yet.','sa-ya be-lum me-nger-ti'],['Sampai jumpa!','See you!','sam-pai jum-pa']]},
 {id:'home',icon:'🔧',title:'Home & everyday services',desc:'Talk about repairs, deliveries and household needs.',time:'11 min',phrases:[['Ada air panas?','Is there hot water?','a-da a-ir pa-nas'],['Tolong periksa ini.','Please check this.','to-long pe-rik-sa i-ni'],['Bisa datang besok?','Can you come tomorrow?','bi-sa da-tang be-sok'],['Saya sedang di rumah.','I am at home.','sa-ya se-dang di ru-mah'],['Tidak apa-apa.','It is okay / no problem.','ti-dak a-pa a-pa']]}
-];
+ ,
+{id:'cafe',icon:'☕',title:'Cafés & coffee orders',desc:'Order coffee, customise your drink and ask for the bill.',time:'8 min',phrases:[['Saya mau kopi susu.','I would like milk coffee.','sa-ya mau ko-pi su-su'],['Pakai es, ya.','With ice, please.','pa-kai es ya'],['Tanpa gula.','Without sugar.','tan-pa gu-la'],['Bisa dibungkus?','Can I have it takeaway?','bi-sa di-bung-kus'],['Minta bonnya, ya.','The bill, please.','min-ta bon-nya ya']]},
+{id:'accommodation',icon:'🏨',title:'Hotels & accommodation',desc:'Check in, ask about facilities and solve simple room issues.',time:'9 min',phrases:[['Saya sudah pesan kamar.','I have booked a room.','sa-ya su-dah pe-san ka-mar'],['Atas nama Elliot.','Under the name Elliot.','a-tas na-ma Elliot'],['Jam berapa sarapan?','What time is breakfast?','jam be-ra-pa sa-ra-pan'],['Kunci kamar saya tidak berfungsi.','My room key is not working.','kun-ci ka-mar sa-ya ti-dak ber-fung-si'],['Bisa tambah satu malam?','Can I add one more night?','bi-sa tam-bah sa-tu ma-lam']]},
+{id:'time-numbers',icon:'🔢',title:'Numbers, time & dates',desc:'Understand quantities, prices, times and simple arrangements.',time:'10 min',phrases:[['Jam berapa sekarang?','What time is it now?','jam be-ra-pa se-ka-rang'],['Pukul tiga sore.','At three in the afternoon.','pu-kul ti-ga so-re'],['Dua orang.','Two people.','du-a o-rang'],['Besok pagi.','Tomorrow morning.','be-sok pa-gi'],['Hari ini atau besok?','Today or tomorrow?','ha-ri i-ni a-tau be-sok']]},
+{id:'health',icon:'🩺',title:'Feeling unwell',desc:'Explain basic symptoms and ask for practical help.',time:'9 min',phrases:[['Saya kurang sehat.','I am not feeling well.','sa-ya ku-rang se-hat'],['Saya sakit kepala.','I have a headache.','sa-ya sa-kit ke-pa-la'],['Saya perlu dokter.','I need a doctor.','sa-ya per-lu dok-ter'],['Di mana apotek terdekat?','Where is the nearest pharmacy?','di ma-na a-po-tek ter-de-kat'],['Tolong panggil bantuan.','Please call for help.','to-long pang-gil ban-tu-an']]},
+{id:'beach-weather',icon:'🌦️',title:'Weather & the beach',desc:'Talk about the weather, swimming and everyday plans.',time:'8 min',phrases:[['Cuacanya bagus hari ini.','The weather is nice today.','cu-a-ca-nya ba-gus ha-ri i-ni'],['Apakah aman untuk berenang?','Is it safe to swim?','a-pa-kah a-man un-tuk be-re-nang'],['Ombaknya besar.','The waves are big.','om-bak-nya be-sar'],['Saya mau ke pantai.','I want to go to the beach.','sa-ya mau ke pan-tai'],['Hujan sebentar lagi.','It will rain soon.','hu-jan se-ben-tar la-gi']]},
+{id:'polite-conversation',icon:'💬',title:'Natural everyday conversation',desc:'Sound more natural with common responses and polite expressions.',time:'10 min',phrases:[['Boleh juga.','That could work.','bo-leh ju-ga'],['Sebentar, ya.','Just a moment, please.','se-ben-tar ya'],['Tidak masalah.','No problem.','ti-dak ma-sa-lah'],['Menurut saya...','In my opinion...','me-nu-rut sa-ya'],['Bagaimana menurut Anda?','What do you think?','ba-gai-ma-na me-nu-rut an-da']]}];
 const scenarios=[{name:'At a warung',id:'Selamat siang! Mau pesan apa?',en:'Good afternoon! What would you like to order?',hint:'Saya mau ... (I would like ...). For example: Saya mau nasi goreng, satu.'},{name:'Meeting a neighbour',id:'Halo! Sudah lama tinggal di sini?',en:'Hello! Have you lived here long?',hint:'Saya sudah tinggal di sini selama ... (I have lived here for ...). Or: Saya baru tinggal di sini (I just moved here).'},{name:'At the market',id:'Selamat pagi. Cari apa?',en:'Good morning. What are you looking for?',hint:'Saya sedang mencari ... (I am looking for ...). You can also ask: Berapa harganya? (How much is it?)'},{name:'Arranging transport',id:'Mau pergi ke mana?',en:'Where would you like to go?',hint:'Saya mau pergi ke ... (I want to go to ...). Add: Berapa harganya? (How much does it cost?)'}];
 const DEFAULT_STATE={phrases:[],lessons:[],testScores:{},testAttempts:{},lastDate:'',streak:0};
 function loadState(){try{const raw=localStorage.getItem('Zavora-progress');const saved=raw?JSON.parse(raw):{};return {...DEFAULT_STATE,...saved,phrases:Array.isArray(saved.phrases)?saved.phrases:[],lessons:Array.isArray(saved.lessons)?saved.lessons:[],testScores:saved.testScores&&typeof saved.testScores==='object'?saved.testScores:{},testAttempts:saved.testAttempts&&typeof saved.testAttempts==='object'?saved.testAttempts:{}}}catch(error){console.warn('Zavora could not read saved progress; starting with a fresh session.',error);return {...DEFAULT_STATE}}}
@@ -50,7 +112,7 @@ function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 function touch(){let t=today();if(state.lastDate!==t){let y=new Date();y.setDate(y.getDate()-1);let yesterday=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');state.streak=state.lastDate===yesterday?(state.streak||0)+1:1;state.lastDate=t;}save()}
 function renderStats(){document.getElementById('learned-count').textContent=state.phrases.length;document.getElementById('streak').textContent=(state.streak||0)+' day streak';document.getElementById('stat-phrases').textContent=state.phrases.length;document.getElementById('stat-lessons').textContent=state.lessons.length;document.getElementById('stat-streak').textContent=state.streak||0;document.getElementById('progress-list').innerHTML=lessons.map(l=>'<div class="progress-row"><span>'+l.icon+' '+l.title+'</span><b>'+(state.lessons.includes(l.id)?'✓ Complete':'Not completed')+'</b></div>').join('')}
 function card(l){let done=state.lessons.includes(l.id);return '<article class="card lesson-card" onclick="openLesson(\''+l.id+'\')"><div class="lesson-icon">'+l.icon+'</div><h4>'+l.title+'</h4><p>'+l.desc+'</p><div class="meta"><span>'+l.time+'</span><span>'+(done?'✓ Test passed · '+(state.testScores[l.id]||0)+'/5':'Test required')+'</span></div><div class="bar"><i style="width:'+(done?100:0)+'%"></i></div></article>'}
-function renderLessons(){document.getElementById('home-lessons').innerHTML=lessons.slice(0,3).map(card).join('');document.getElementById('all-lessons').innerHTML=lessons.map(card).join('');document.getElementById('daily-phrases').innerHTML=lessons[0].phrases.slice(0,3).map(p=>'<div class="phrase"><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div><button class="sound" onclick="speak(\''+p[0]+'\')">▶</button></div>').join('');document.getElementById('phrasebook').innerHTML=lessons.flatMap(l=>l.phrases.map(p=>({p,l}))).map(x=>'<div class="phrase-row" data-search="'+(x.p[0]+' '+x.p[1]+' '+x.l.title).toLowerCase().replace(/&/g,'&amp;').replace(/\"/g,'&quot;')+'"><div><strong>'+x.p[0]+'</strong><small>'+x.p[1]+' · '+x.l.title+'</small></div><button class="sound" onclick="speak(\''+x.p[0]+'\')" aria-label="Hear '+x.p[0]+'">▶</button></div>').join('');filterPhrasebook()}
+function renderLessons(){document.getElementById('home-lessons').innerHTML=lessons.slice(0,6).map(card).join('');document.getElementById('all-lessons').innerHTML=lessons.map(card).join('');document.getElementById('daily-phrases').innerHTML=lessons[0].phrases.slice(0,3).map(p=>'<div class="phrase"><div><b>'+p[0]+'</b><small>'+p[1]+'</small></div><button class="sound" onclick="speak(\''+p[0]+'\')">▶</button></div>').join('');document.getElementById('phrasebook').innerHTML=lessons.flatMap(l=>l.phrases.map(p=>({p,l}))).map(x=>'<div class="phrase-row" data-search="'+(x.p[0]+' '+x.p[1]+' '+x.l.title).toLowerCase().replace(/&/g,'&amp;').replace(/\"/g,'&quot;')+'"><div><strong>'+x.p[0]+'</strong><small>'+x.p[1]+' · '+x.l.title+'</small></div><button class="sound" onclick="speak(\''+x.p[0]+'\')" aria-label="Hear '+x.p[0]+'">▶</button></div>').join('');filterPhrasebook()}
 function filterPhrasebook(){const q=(document.getElementById('phrase-search')?.value||'').trim().toLowerCase();const rows=[...document.querySelectorAll('#phrasebook .phrase-row')];let shown=0;rows.forEach(r=>{const match=r.dataset.search.includes(q);r.style.display=match?'flex':'none';if(match)shown++});const count=document.getElementById('phrase-count');if(count)count.textContent=shown+' of '+rows.length+' phrases';if(!shown)document.getElementById('phrasebook').innerHTML='<p class="muted">No matching phrases. Try another word.</p>'}
 function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let titles={home:'Your Indonesian journey',lessons:'Practical lessons',lesson:'Your lesson',practice:'Speaking studio',vocabulary:'Your phrasebook',progress:'Your progress'};document.getElementById('page-title').textContent=titles[page]||'Learn Indonesian';window.scrollTo(0,0);if(page==='progress')renderStats()}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
