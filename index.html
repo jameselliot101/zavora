@@ -64,6 +64,30 @@ body{width:100%;max-width:100%;overflow-x:clip}
  .section-head{align-items:flex-start}
  .report-launch{right:14px;bottom:14px;padding:11px 15px;font-size:13px}
 }
+
+.word-test{padding:clamp(17px,3vw,27px);border-radius:20px;background:linear-gradient(155deg,#fff,#f6faf6)}
+.word-test-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#test-counter{font-weight:800;color:#176b50;font-size:13px;white-space:nowrap}
+.test-progress{height:8px;border-radius:99px;background:#e7eee8;overflow:hidden;margin:13px 0 18px}
+.test-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#8bcf3d,#b3e56c);border-radius:99px;transition:width .25s}
+.test-prompt{display:flex;align-items:center;gap:14px;padding:18px;border:2px solid #dce7e0;border-radius:15px;background:#f8fbf8;margin:18px 0 15px}
+.test-prompt small{display:block;color:#6b8175;font-size:10px;font-weight:850;letter-spacing:1.3px;margin-bottom:5px}
+.test-prompt strong{font-size:clamp(19px,3vw,25px);line-height:1.3}
+.answer-tray{min-height:72px;display:flex;flex-wrap:wrap;align-content:center;gap:8px;padding:12px 4px;border-top:2px solid #dce7e0;border-bottom:2px solid #dce7e0;margin:15px 0 22px}
+.answer-placeholder{color:#a0aaa3;font-size:13px}
+.word-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;min-height:58px;padding:8px 0}
+.word-tile{background:#fff;border:1px solid #dce5de;border-bottom:4px solid #d4dfd7;border-radius:12px;padding:9px 13px;color:#20372d;font-weight:650;font-size:15px;box-shadow:0 2px 5px #173e2c0c;transition:transform .12s,border-color .12s}
+.word-tile:not(:disabled):active{transform:translateY(2px);border-bottom-width:2px}
+.word-tile.used{visibility:hidden;pointer-events:none}
+.word-tile.selected{background:#e4f3e9;border-color:#a8cfb6;border-bottom-color:#9bc6a9}
+.test-feedback{display:none;padding:13px 15px;border-radius:12px;margin-top:14px;font-size:14px}
+.test-feedback.visible{display:block}
+.test-feedback.correct{background:#e4f5e8;color:#17613f}
+.test-feedback.incorrect{background:#fff0e9;color:#98502f}
+.word-test-actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.word-test-actions button:disabled{opacity:.45;cursor:default}
+.test-result-score{font-size:42px;font-weight:850;color:#176b50;text-align:center;width:100%}
+@media(max-width:520px){.word-test-actions button{flex:1}.word-tile{padding:9px 11px;font-size:14px}}
 </style></head>
 <body><div class="app"><aside class="sidebar"><div class="brand"><div class="logo">Z</div><div><strong>Zavora</strong><small>Indonesian, in real life</small></div></div><div><div class="nav-label">YOUR LEARNING</div><nav class="nav"><button class="active" data-page="home"><span class="ico">⌂</span>Overview</button><button data-page="lessons"><span class="ico">▤</span>Lessons</button><button data-page="practice"><span class="ico">◉</span>Speaking</button><button data-page="vocabulary"><span class="ico">◇</span>Phrasebook</button><button data-page="progress"><span class="ico">↗</span>Progress</button></nav></div><div class="side-note"><b>Belajar sedikit, setiap hari.</b>Learn a little, every day. Consistency beats cramming.</div></aside>
 <button class="report-launch" type="button" onclick="openIssueReport()">Report an issue</button>
@@ -72,7 +96,7 @@ body{width:100%;max-width:100%;overflow-x:clip}
 <div class="section-head"><div><h3>Your learning path</h3><p>Practical situations, in a useful order.</p></div></div><div class="grid" id="home-lessons"></div>
 <div class="lower"><div class="card"><div class="section-head" style="margin:0 0 8px"><div><h3>Useful today</h3><p>Everyday Indonesian essentials</p></div></div><div id="daily-phrases"></div></div><div class="card"><div class="section-head" style="margin:0 0 8px"><div><h3>Speak out loud</h3><p>Build the habit of responding in Indonesian</p></div></div><p class="muted">Reading helps you recognise Indonesian. Speaking helps you use it. Practise a short real-world exchange now.</p><button class="primary" onclick="go('practice')">Start a conversation →</button></div></div></section>
 <section class="page" id="lessons"><div class="section-head"><div><h3>Practical lesson library</h3><p>Learn language you can use outside the app.</p></div></div><div class="grid" id="all-lessons"></div></section>
-<section class="page" id="lesson"><div class="lesson-view"><button class="back" onclick="go('lessons')">← All lessons</button><div class="eyebrow" id="lesson-level"></div><h2 id="lesson-title"></h2><p class="muted" id="lesson-desc"></p><div class="lesson-box"><div class="eyebrow">SAY IT · HEAR IT · USE IT</div><div id="lesson-phrases"></div><div class="actions"><button class="primary" onclick="startLessonTest()">Take lesson test →</button><button class="secondary" onclick="go('practice')">Practise speaking</button></div><div class="feedback" id="lesson-feedback">Lesson completed. Great work — keep speaking!</div><div id="lesson-test" class="card" style="display:none;margin-top:18px"><div class="eyebrow">LESSON CHECKPOINT</div><h3 style="margin:6px 0">Test what you have learnt</h3><p class="muted">Answer all five questions. You need at least 4 correct to pass.</p><div id="test-questions"></div><div class="actions"><button class="primary" id="submit-test" onclick="submitLessonTest()">Submit answers →</button></div><div class="feedback" id="test-feedback"></div></div></div></div></section>
+<section class="page" id="lesson"><div class="lesson-view"><button class="back" onclick="go('lessons')">← All lessons</button><div class="eyebrow" id="lesson-level"></div><h2 id="lesson-title"></h2><p class="muted" id="lesson-desc"></p><div class="lesson-box"><div class="eyebrow">SAY IT · HEAR IT · USE IT</div><div id="lesson-phrases"></div><div class="actions"><button class="primary" onclick="startLessonTest()">Take lesson test →</button><button class="secondary" onclick="go('practice')">Practise speaking</button></div><div class="feedback" id="lesson-feedback">Lesson completed. Great work — keep speaking!</div><div id="lesson-test" class="card word-test" style="display:none;margin-top:18px"><div class="word-test-top"><div><div class="eyebrow">LESSON CHALLENGE</div><h3 style="margin:6px 0">Build the translation</h3></div><span id="test-counter">1 / 5</span></div><div class="test-progress"><i id="test-progress-fill"></i></div><p class="muted">Tap the English words in the correct order to translate the Indonesian sentence.</p><div class="test-prompt"><button class="sound" id="test-audio" onclick="speak(testQuestions[testIndex].id)" aria-label="Hear Indonesian sentence">▶</button><div><small>TRANSLATE THIS</small><strong id="test-prompt-id"></strong></div></div><div class="answer-tray" id="test-answer" aria-live="polite"><span class="answer-placeholder">Your answer will appear here</span></div><div class="word-bank" id="test-word-bank"></div><div class="test-feedback" id="test-feedback"></div><div class="word-test-actions"><button class="secondary" id="test-clear" onclick="clearTestAnswer()">Clear</button><button class="primary" id="submit-test" onclick="submitLessonTest()">Check answer</button></div></div></div></div></section>
 <section class="page" id="practice"><div class="practice-view"><div class="eyebrow">SPEAKING STUDIO · REAL-LIFE ROLEPLAY</div><h2 style="font-size:32px;margin:5px 0">Let's have a conversation.</h2><p class="muted">You are in Bali. Respond in Indonesian, using your own words. Don't worry about mistakes.</p><div class="lesson-box"><div style="display:flex;justify-content:space-between;align-items:center"><b id="scenario-name">At a warung</b><button class="secondary" onclick="nextScenario()">Change situation ↻</button></div><div class="scenario"><div class="speaker" id="speaker">THE LOCAL</div><h3 id="prompt-id">Selamat siang! Mau pesan apa?</h3><p id="prompt-en">Good afternoon! What would you like to order?</p><button class="sound" style="margin-top:12px" onclick="speak(document.getElementById('prompt-id').textContent)" aria-label="Play audio">▶</button></div><label for="reply"><b>Your reply in Indonesian</b></label><textarea id="reply" class="answer" rows="3" placeholder="Type your response here, or use the microphone..."></textarea><div class="actions"><button class="mic" id="mic-button" onclick="listen()">● Speak answer</button><button class="primary" onclick="checkReply()">Check my response →</button><button class="secondary" onclick="showHint()">Need a hint?</button></div><div class="feedback" id="practice-feedback"></div></div><div class="card" style="margin-top:14px"><b>Speaking tip</b><p class="muted" style="margin-bottom:0">Try to answer in a complete sentence. Tap the speaker to hear the local's question. Use the microphone if your browser supports speech recognition.</p></div></div></section>
 <section class="page" id="vocabulary"><div class="section-head"><div><h3>Your practical phrasebook</h3><p>Search useful expressions in Indonesian or English, then listen and practise.</p></div></div><div class="card" style="margin-bottom:12px"><input id="phrase-search" class="answer" type="search" placeholder="Search Indonesian or English…" aria-label="Search phrasebook" oninput="filterPhrasebook()"></div><div class="card" id="phrasebook" aria-live="polite"></div><p class="muted" id="phrase-count" style="font-size:12px;margin:9px 2px"></p></section>
 <section class="page" id="progress"><div class="section-head"><div><h3>Your progress</h3><p>Small steps that turn into real conversations.</p></div></div><div class="grid"><div class="card"><div class="eyebrow">PHRASES PRACTISED</div><h2 id="stat-phrases" style="font-size:35px;margin:8px 0">0</h2><span class="muted">Keep building your usable vocabulary.</span></div><div class="card"><div class="eyebrow">LESSONS COMPLETED</div><h2 id="stat-lessons" style="font-size:35px;margin:8px 0">0</h2><span class="muted">Practical situations mastered.</span></div><div class="card"><div class="eyebrow">DAILY STREAK</div><h2 id="stat-streak" style="font-size:35px;margin:8px 0">0</h2><span class="muted">Days showing up to practise.</span></div></div><div class="card" style="margin-top:14px"><h3>Learning path</h3><div id="progress-list"></div><button class="secondary" style="margin-top:15px" onclick="resetProgress()">Reset learning progress</button></div></section>
@@ -117,19 +141,83 @@ function filterPhrasebook(){const q=(document.getElementById('phrase-search')?.v
 function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let titles={home:'Your Indonesian journey',lessons:'Practical lessons',lesson:'Your lesson',practice:'Speaking studio',vocabulary:'Your phrasebook',progress:'Your progress'};document.getElementById('page-title').textContent=titles[page]||'Learn Indonesian';window.scrollTo(0,0);if(page==='progress')renderStats()}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 function openLesson(id){currentLesson=id;let l=lessons.find(x=>x.id===id);document.getElementById('lesson-level').textContent='PRACTICAL INDONESIAN · '+l.time.toUpperCase();document.getElementById('lesson-title').textContent=l.title;document.getElementById('lesson-desc').textContent=l.desc;document.getElementById('lesson-feedback').style.display='none';document.getElementById('lesson-test').style.display='none';document.getElementById('test-feedback').style.display='none';testSelection={};document.getElementById('lesson-phrases').innerHTML=l.phrases.map((p,i)=>'<div class="phrase-row"><div><strong>'+p[0]+'</strong><small>'+p[1]+'</small><small style="font-style:italic">Pronunciation: '+p[2]+'</small></div><button class="sound" onclick="speak(\''+p[0]+'\')">▶</button></div>').join('');go('lesson')}
+
+let testQuestions=[],testIndex=0,testAnswer=[],testLocked=false,testScore=0;
+function shuffleWords(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function startLessonTest(){
  const l=lessons.find(x=>x.id===currentLesson);if(!l)return;
- testSelection={};
+ testQuestions=shuffleWords(l.phrases.map(p=>({id:p[0],en:p[1],words:p[1].trim().split(/\s+/)})));
+ testIndex=0;testScore=0;testAnswer=[];testLocked=false;
  const box=document.getElementById('lesson-test');box.style.display='block';
+ document.getElementById('lesson-feedback').style.display='none';
+ document.getElementById('test-clear').style.display='';
+ renderWordQuestion();box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function renderWordQuestion(){
+ const q=testQuestions[testIndex];if(!q)return;
+ testAnswer=[];testLocked=false;
+ const pool=lessons.flatMap(x=>x.phrases.flatMap(p=>p[1].replace(/[.,!?]/g,'').split(/\s+/)));
+ const distractors=shuffleWords([...new Set(pool.filter(w=>!q.words.some(x=>x.toLowerCase()===w.toLowerCase()))) ]).slice(0,Math.min(3,Math.max(1,Math.ceil(q.words.length/3))));
+ q.bank=shuffleWords([...q.words,...distractors]).map((word,index)=>({word,index}));
+ document.getElementById('test-counter').textContent=(testIndex+1)+' / '+testQuestions.length;
+ document.getElementById('test-progress-fill').style.width=(testIndex/testQuestions.length*100)+'%';
+ document.getElementById('test-prompt-id').textContent=q.id;
+ document.getElementById('test-audio').style.visibility='visible';
  document.getElementById('test-feedback').style.display='none';
+ document.getElementById('submit-test').textContent='Check answer';
  document.getElementById('submit-test').disabled=false;
- const pool=lessons.flatMap(x=>x.phrases.map(p=>p[0]));
- document.getElementById('test-questions').innerHTML=l.phrases.map((p,i)=>{
-  const distractors=pool.filter(x=>x!==p[0]).sort(()=>Math.random()-.5).slice(0,3);
-  const options=[p[0],...distractors].sort(()=>Math.random()-.5);
-  return '<div style="padding:15px 0;border-bottom:1px solid var(--line)"><b>'+(i+1)+'. How do you say &quot;'+p[1]+'&quot; in Indonesian?</b>'+options.map(o=>'<label style="display:flex;gap:9px;align-items:flex-start;padding:9px 4px;font-weight:500;cursor:pointer"><input type="radio" name="lesson-q-'+i+'" value="'+o.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" onchange="testSelection['+i+']=this.value" style="margin-top:4px"> '+o+'</label>').join('')+'</div>';
- }).join('');
- box.scrollIntoView({behavior:'smooth',block:'start'});
+ document.getElementById('test-clear').disabled=false;
+ drawWordAnswer();drawWordBank();
+}
+function drawWordAnswer(){
+ const tray=document.getElementById('test-answer');
+ if(!testAnswer.length){tray.innerHTML='<span class="answer-placeholder">Your answer will appear here</span>';return}
+ tray.innerHTML=testAnswer.map((entry,pos)=>'<button class="word-tile selected" onclick="removeTestWord('+pos+')">'+entry.word+'</button>').join('');
+}
+function drawWordBank(){
+ const q=testQuestions[testIndex],used=testAnswer.map(x=>x.index);
+ document.getElementById('test-word-bank').innerHTML=q.bank.map(entry=>'<button class="word-tile '+(used.includes(entry.index)?'used':'')+'" '+(used.includes(entry.index)?'disabled':'')+' onclick="selectTestWord('+entry.index+')">'+entry.word+'</button>').join('');
+}
+function selectTestWord(index){if(testLocked)return;const entry=testQuestions[testIndex].bank.find(x=>x.index===index);if(!entry||testAnswer.some(x=>x.index===index))return;testAnswer.push(entry);drawWordAnswer();drawWordBank()}
+function removeTestWord(pos){if(testLocked)return;testAnswer.splice(pos,1);drawWordAnswer();drawWordBank()}
+function clearTestAnswer(){if(testLocked)return;testAnswer=[];drawWordAnswer();drawWordBank()}
+function submitLessonTest(){
+ const q=testQuestions[testIndex];if(!q)return;
+ const feedback=document.getElementById('test-feedback');
+ if(!testLocked){
+  if(!testAnswer.length){feedback.textContent='Choose the words to build your translation first.';feedback.className='test-feedback visible';return}
+  const answer=testAnswer.map(x=>x.word).join(' ').replace(/\s+([.,!?])/g,'$1').trim().toLowerCase();
+  const correct=answer===q.en.trim().toLowerCase();
+  if(correct)testScore++;
+  testLocked=true;
+  feedback.innerHTML=correct?'<strong>Correct!</strong> Great translation.':'<strong>Not quite.</strong> The correct answer is: <b>'+q.en.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b>';
+  feedback.className='test-feedback visible '+(correct?'correct':'incorrect');
+  document.getElementById('submit-test').textContent=testIndex===testQuestions.length-1?'See results':'Continue →';
+  document.getElementById('test-clear').disabled=true;
+  drawWordBank();document.getElementById('test-progress-fill').style.width=((testIndex+1)/testQuestions.length*100)+'%';
+  return;
+ }
+ if(testIndex<testQuestions.length-1){testIndex++;renderWordQuestion();return}
+ const score=testScore,total=testQuestions.length;
+ state.testAttempts[currentLesson]=(state.testAttempts[currentLesson]||0)+1;
+ state.testScores[currentLesson]=Math.max(state.testScores[currentLesson]||0,score);
+ const passed=score>=4;
+ if(passed&&!state.lessons.includes(currentLesson))state.lessons.push(currentLesson);
+ if(passed)touch();
+ save();
+ feedback.innerHTML='<strong>'+(passed?'Lesson passed!':'Keep practising!')+'</strong> You scored '+score+'/'+total+'. '+(passed?'You have completed this lesson.':'You need 4/5 to pass. Retry the challenge to complete it.');
+ feedback.className='test-feedback visible '+(passed?'correct':'incorrect');
+ document.getElementById('test-counter').textContent='Results';
+ document.getElementById('test-progress-fill').style.width='100%';
+ document.getElementById('test-prompt-id').textContent=passed?'Bagus sekali!':'Belum berhasil — try again!';
+ document.getElementById('test-audio').style.visibility='hidden';
+ document.getElementById('test-answer').innerHTML='<div class="test-result-score">'+score+'<small> / '+total+'</small></div>';
+ document.getElementById('test-word-bank').innerHTML='';
+ document.getElementById('submit-test').textContent='Try again ↻';
+ document.getElementById('submit-test').onclick=function(){startLessonTest()};
+ document.getElementById('test-clear').style.display='none';
+ if(passed)document.getElementById('lesson-feedback').style.display='block';
+ renderLessons();
 }
 function submitLessonTest(){
  const l=lessons.find(x=>x.id===currentLesson);if(!l)return;
